@@ -20,10 +20,10 @@ server-templates:
       core-details:
         owner-id: 2
         name: "{username}`s server"
-      allocation-management:
         node-id: 1
-        allocations: 1
       application-feature-limits:
+        database-limit: 1
+        allocation-limit: 1
         backup-limit: 1
       resource-management:
         memory: 128
@@ -40,6 +40,17 @@ server-templates:
       ignore:
         - "server.jar"
         - "/logs"
+
+messages:
+  # INGAME
+  config-reload-successful: "&aConfiguration reloaded successfully"
+  config-reload-failed: "&cThere was an error reloading the configuration"
+
+  # CONSOLE
+  request-403: "Server responded with a 403 - Forbidden. Please check the keys in config.yml"
+  request-404: "Server responded with a 404 - Not found. Please check the URL in config.yml"
+  connection-error-generic: "There was an error while trying to connect to the server. Please check the config.yml"
+
 ```
 ### API
 #### • url
@@ -72,3 +83,19 @@ Notes:
 * You can't use non-adjacent ports. e.g. `25565-25569,25575,25580-25581`
 * If an allocation is already created and assigned within this range, it won't be used. (If it is created but not assigned it will be used).
 
+---
+### SERVER TEMPLATES
+A server template is the configuration that the plugin will use to create a server in Pterodactyl. They are identified by a name (in the default config.yml is _example1_, this is the id that you'll need to use in commands
+#### • display-name
+`display-name: <string>`  
+The name that will be used in messages. It supports colors, but not placeholders.
+#### • max-servers
+`max-servers: <positive integer>`  
+The maximum amount of servers of this template that can be created. It must be a positive number and can't be disabled because you can't have an infinite amount of (virtual) servers in a (physical / dedicated) server.
+#### server-settings
+This part contains most of the settings available in https://panel.url/admin/servers/new
+##### core-details
+###### • owner-id
+`owner-id: <positive integer>`  
+The id of the user that will be owner of the server. Normally, this will be the user you created for the user-key above.  
+You can get the id from https://panel.url/admin/users
